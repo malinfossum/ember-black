@@ -14,8 +14,8 @@ An OLED-first VS Code theme built on true black with warm, Claude-inspired accen
 
 All three share one syntax palette. The saturated token colors are
 byte-for-byte identical across them. Ink and Slate differ from Black in exactly
-two ways: how far off black the canvas sits, and a cool blue-grey cast on the
-greys. Both keep Ember Black's own contrast ratios rather than eyeballed ones,
+two ways: how far off black the canvas sits, and a cool blue-gray cast on the
+grays. Both keep Ember Black's own contrast ratios rather than eyeballed ones,
 so a lifted canvas costs no crispness.
 
 **OLED-first, not OLED-only.** True black was designed for panels that switch
@@ -42,7 +42,7 @@ The same C# file in each:
 - **True-black editor** (`#000000`): designed for OLED displays
 - **Warm accent**: `#d97757` orange on focus borders, buttons, cursor, text links, active tab top border, and function parentheses
 - **Saturated syntax palette**: a distinct mid-tone hue per token category (purple keywords, blue tags, terracotta strings, gold functions, sky variables, green numbers, teal types) for fast visual sorting
-- **Layered chrome**: Ember Black lifts its sidebar, status bar, tabs, and title bar above the editor with near-black greys (`#0a0a0a`, `#0d0d0d`). Ink and Slate drop the same chrome *below* the editor instead, so the eye settles on the code rather than on a frame around it
+- **Layered chrome**: Ember Black lifts its sidebar, status bar, tabs, and title bar above the editor with near-black grays (`#0a0a0a`, `#0d0d0d`). Ink and Slate drop the same chrome *below* the editor instead, so the eye settles on the code rather than on a frame around it
 
 ## Install
 
@@ -88,7 +88,7 @@ HTML-derivative single-file components: Vue, Svelte, Astro, JSX/TSX.
 
 ![Ember Black on Python](./preview/python.png)
 
-Sample files for each of those live in `preview/`.
+Sample files for JavaScript, TypeScript, CSS, Python, C#, Markdown and Vue live in [`preview/`](preview/).
 
 Everything else falls back rather than falling through. The theme colors the root
 TextMate scopes (`punctuation`, `entity.name`, `entity.other`, `constant`,
@@ -103,23 +103,14 @@ the Roslyn C# set.
 
 ## Development
 
-Ember Black is the source of truth. Ink and Slate are generated from it:
+Building the themes and how Ink and Slate are derived: [docs/development.md](docs/development.md)
 
-```
-npm run build
-```
+## Links
 
-Edit `themes/ember-black-color-theme.json`, re-run the build, and commit all
-three theme files. Never hand-edit `themes/ember-ink-color-theme.json` or
-`themes/ember-slate-color-theme.json`. They are overwritten.
-
-Each variant is two numbers in `tools/build-variants.mjs`: a canvas level and a
-channel tint. Everything else is derived: every grey is re-found on the new
-canvas at the same contrast ratio it held against black, and the dim tokens are
-scaled in linear-light space so they keep their calibrated dimness.
-
-`icon.png` is artwork, not a build output. Nothing in the build touches it.
+- [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=malinfossum.ember-black)
+- [Changelog](CHANGELOG.md)
+- [Report an issue](https://github.com/malinfossum/ember-black/issues)
 
 ## License
 
-MIT
+MIT, see [LICENSE](LICENSE).

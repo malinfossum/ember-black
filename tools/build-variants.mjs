@@ -2,18 +2,18 @@
  * Builds the lifted siblings of "Ember Black".
  *
  * Ember Black is the single source of truth. This script derives each variant so
- * 539 colour keys never have to be maintained twice.
+ * 539 color keys never have to be maintained twice.
  *
  * The whole design is two numbers per variant: how far off black the canvas
- * sits, and which way the greys lean. Everything else is derived.
+ * sits, and which way the grays lean. Everything else is derived.
  *
- * 1. NEUTRALS — every grey in Ember Black is defined by its contrast ratio
+ * 1. NEUTRALS — every gray in Ember Black is defined by its contrast ratio
  *    against #000000. Each one is re-found on the variant's own canvas at that
  *    same ratio, in the variant's own tint. Ratios are what the eye reads as
  *    "crispness", so preserving them is what keeps a lifted theme from going
  *    muddy. The only exceptions are stated in SURFACES below.
  *
- * 2. TOKENS — the saturated syntax colours are untinted and mostly untouched.
+ * 2. TOKENS — the saturated syntax colors are untinted and mostly untouched.
  *    Ember Black's deliberately dim tokens (comments, delimiters) are calibrated
  *    against #000000, so on a lifted base they are scaled in linear-light space
  *    until their ratio against the new canvas matches. Hue is preserved; only
@@ -29,14 +29,14 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE = join(root, "themes", "ember-black-color-theme.json");
 
-/** The canvas Ember Black's greys are calibrated against. */
+/** The canvas Ember Black's grays are calibrated against. */
 const OLD_CANVAS = "#000000";
 
 /**
  * The variants.
  *
- * `level` is the canvas as a plain 0-255 grey before tinting — the one knob for
- * "how far off black". `tint` biases each channel by a fraction of the grey,
+ * `level` is the canvas as a plain 0-255 gray before tinting — the one knob for
+ * "how far off black". `tint` biases each channel by a fraction of the gray,
  * capped at level 90 so the cast stays a whisper at the light end instead of
  * turning the foreground into paper. A negative red and a flat blue read cool.
  */
@@ -75,10 +75,10 @@ const MAX_TEXT_RATIO = 12.2;
 const LEGIBILITY_FLOOR = 4.5;
 
 /**
- * Below this ratio against black, a colour is a *surface* rather than an accent.
+ * Below this ratio against black, a color is a *surface* rather than an accent.
  *
  * The tinted backgrounds — selection, error, warning, info, the warm panel —
- * are not greys, so the ramp does not cover them, but they are still calibrated
+ * are not grays, so the ramp does not cover them, but they are still calibrated
  * against a black canvas and vanish on a lifted one. They get the same
  * ratio-preserving lift the dim tokens do. Real accents (#d97757 and the syntax
  * hues) sit well above this line and are left alone.
@@ -86,7 +86,7 @@ const LEGIBILITY_FLOOR = 4.5;
 const SURFACE_CEILING = 2;
 
 // ---------------------------------------------------------------------------
-// colour helpers
+// color helpers
 // ---------------------------------------------------------------------------
 
 const HEX = /^#([0-9a-fA-F]{6})([0-9a-fA-F]{2})?$/;
@@ -128,14 +128,14 @@ function toHex(rgb) {
 	return `#${rgb.map((c) => Math.max(0, Math.min(255, c)).toString(16).padStart(2, "0")).join("")}`;
 }
 
-/** A plain grey `level`, pushed toward the variant's cast. */
+/** A plain gray `level`, pushed toward the variant's cast. */
 function tinted(level, tint) {
 	const scale = Math.min(level, 90);
 	return tint.map((bias) => Math.max(0, Math.min(255, Math.round(level + bias * scale))));
 }
 
 /**
- * The tinted grey whose contrast against `canvas` is closest to `target`.
+ * The tinted gray whose contrast against `canvas` is closest to `target`.
  * Searches only at or above the canvas — anything below it is a surface, and
  * surfaces are placed by SURFACES rather than by ratio.
  */
@@ -187,7 +187,7 @@ function buildRamp(variant) {
 	return { canvas: toHex(canvas), ramp };
 }
 
-/** Reads the grey scale straight out of the source theme. */
+/** Reads the gray scale straight out of the source theme. */
 function collectNeutrals(theme) {
 	const seen = new Set();
 	const walk = (value) => {
@@ -195,7 +195,7 @@ function collectNeutrals(theme) {
 			const parts = splitHex(value);
 			if (!parts) return;
 			const [r, g, b] = channels(parts.base);
-			// A neutral is a grey: all three channels within a hair of each other.
+			// A neutral is a gray: all three channels within a hair of each other.
 			if (Math.max(r, g, b) - Math.min(r, g, b) <= 2) seen.add(parts.base);
 			return;
 		}
@@ -237,7 +237,7 @@ for (const variant of VARIANTS) {
 	};
 
 	/**
-	 * Lifts a token colour only when the raised canvas costs it real legibility.
+	 * Lifts a token color only when the raised canvas costs it real legibility.
 	 *
 	 * The target is the token's original ratio against black, capped at
 	 * LEGIBILITY_FLOOR. That cap is the point: the saturated mid-tones are the
@@ -250,7 +250,7 @@ for (const variant of VARIANTS) {
 		const parts = splitHex(value);
 		if (!parts) return value;
 
-		// A grey that has a ramp entry uses it, so the same grey means the same
+		// A gray that has a ramp entry uses it, so the same gray means the same
 		// thing in the gutter and in the code.
 		const mapped = ramp[parts.base];
 		if (mapped) {
